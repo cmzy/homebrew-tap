@@ -1,9 +1,9 @@
 cask "geetree" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.7.1"
-  sha256 arm:   "3baae0a40cb539b099340e8b85107f5694f5f42e90a8bc8e8e7a7af6594b95de",
-         intel: "ac94c3f3c625e697353b50b7c49267ca8d1fb5e4d9bb7cfb57598ddda844324e"
+  version "0.8.2"
+  sha256 arm:   "dca18821d9bf37830e5d20b5b60ffb6b4fae9a598101104d71720beaa896c608",
+         intel: "cf9e4fb594904cba15170df96893cd6a425281e489159e284ab8ed45492cccdd"
 
   url "https://github.com/cmzy/geetree/releases/download/v#{version}/GeeTree_#{arch}.dmg",
       verified: "github.com/cmzy/geetree/"
@@ -22,10 +22,32 @@ cask "geetree" do
 
   app "GeeTree.app"
 
-  zap trash: [
-    "~/Library/Application Support/dev.geetree.GeeTree",
-    "~/Library/Caches/dev.geetree.GeeTree",
-    "~/Library/Preferences/dev.geetree.GeeTree.plist",
-    "~/Library/Saved Application State/dev.geetree.GeeTree.savedState",
-  ]
+  # The bundle identifier is app.geetree.GeeTree (crates/geetree-app/Cargo.toml), and the
+  # directories below are the ones the app writes (geetree_agent::paths; a test there holds
+  # this list to them). The login item is a LaunchAgent of the same label.
+  #
+  # `uninstall` runs on every `brew upgrade` too (only `signal` is skipped then), so it only
+  # quits the app, which brew opens again afterwards. What the app put outside its bundle at
+  # the user's request — the `geetree` command, its entries in AI agents' MCP configurations,
+  # the login item — goes with the zap: `geetree --uninstall` (geetree_ui::uninstall) takes away
+  # what is this installation's, asking for an administrator's password when the command is in
+  # /usr/local/bin; it runs before the app is removed, and is skipped when the app is gone.
+  uninstall quit: "app.geetree.GeeTree"
+
+  zap launchctl: "app.geetree.GeeTree",
+      script:    {
+        executable:   "/bin/sh",
+        args:         ["-c", 'test ! -x "$0" || "$0" --uninstall', "#{appdir}/GeeTree.app/Contents/MacOS/geetree"],
+        must_succeed: false,
+      },
+      trash:     [
+        "~/Library/Application Scripts/app.geetree.GeeTree.Finder",
+        "~/Library/Application Support/app.geetree.GeeTree",
+        "~/Library/Caches/app.geetree.GeeTree",
+        "~/Library/Containers/app.geetree.GeeTree.Finder",
+        "~/Library/HTTPStorages/app.geetree.GeeTree",
+        "~/Library/LaunchAgents/app.geetree.GeeTree.plist",
+        "~/Library/Preferences/app.geetree.GeeTree.plist",
+        "~/Library/Saved Application State/app.geetree.GeeTree.savedState",
+      ]
 end
