@@ -1,9 +1,9 @@
 cask "geecompare" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.1.4"
-  sha256 arm:   "07d724e7f1a74a534265b5da7f305ff4cb68a9aa9a74fd150b16ee0ecaadf1be",
-         intel: "06859bcd67f2f301c38fc6dd3b3c6cc172cf65b852e293d836c5ec82c2a1ae6d"
+  version "0.1.5"
+  sha256 arm:   "4e8d1d25651c7a5ac7fbca06d6902b2c7e55c753ed519b9677e07625229629da",
+         intel: "dccd09e6fbc5203dbf85053b5dd59b9a6193978e4fb7498a681106d688c87f6c"
 
   url "https://github.com/cmzy/geecompare/releases/download/v#{version}/GeeCompare_#{arch}.dmg",
       verified: "github.com/cmzy/geecompare/"
