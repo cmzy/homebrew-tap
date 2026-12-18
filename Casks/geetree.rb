@@ -1,9 +1,9 @@
 cask "geetree" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.9.2"
-  sha256 arm:   "c17b7e1aa12c7108a2296145ed4e2cd9151b2228f8fc4f4bbe77745c0598790b",
-         intel: "8ea8ccfb4085da8534eeef471278d37a55247af16fc0adbaaa3124aaca615bae"
+  version "0.10.0"
+  sha256 arm:   "9c373b9bb2150447d036e838274808770b2b2fa553ccf60c10bc6e9c0f23ffd5",
+         intel: "d5cbc6684f70cb9ded0b67396d83ff234cf22bc85a765c75f4b726aca407f494"
 
   url "https://github.com/cmzy/geetree/releases/download/v#{version}/GeeTree_#{arch}.dmg",
       verified: "github.com/cmzy/geetree/"
